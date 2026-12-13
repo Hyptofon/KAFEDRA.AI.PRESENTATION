@@ -1,0 +1,6 @@
+{
+  "name": "Kafedra.AI — Interactive Presentation",
+  "description": "Cinematic 12-slide interactive web presentation for Kafedra.AI, Your Academic AI Assistant: from scattered academic documents to one intelligent assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

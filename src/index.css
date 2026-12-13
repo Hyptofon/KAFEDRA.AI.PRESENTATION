@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg-deep: #0B1020;
+  --color-surface-primary: #151C2F;
+  --color-surface-secondary: #1B2440;
+  --color-accent-blue: #4F8CFF;
+  --color-accent-cyan: #7BE7FF;
+  --color-accent-purple: #8D7CFF;
+  --color-text-primary: #F4F7FB;
+  --color-text-secondary: #AEB9CC;
+  --color-sem-amber: #F5B841;
+  --color-sem-green: #34D399;
+  --color-sem-red: #F87171;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0B1020;
+    color: #F4F7FB;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #7BE7FF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-beam {
+  0% {
+    stroke-dashoffset: 160;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-pulse-beam {
+  animation: pulse-beam 2.4s linear infinite;
+}
+
+.animate-slow-orbit {
+  animation: slow-orbit 28s linear infinite;
+}
+
+.animate-slow-orbit-reverse {
+  animation: slow-orbit-reverse 22s linear infinite;
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1.05s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-beam,
+  .animate-slow-orbit,
+  .animate-slow-orbit-reverse {
+    animation: none !important;
+  }
+}
