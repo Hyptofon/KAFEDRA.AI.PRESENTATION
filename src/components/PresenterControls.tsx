@@ -48,8 +48,8 @@ export const PresenterControls: React.FC<PresenterControlsProps> = ({
   onToggleReducedMotion,
 }) => {
   const slide = SLIDES[slideIndex];
-  const isAtStart = slideIndex === 0 && stageIndex === 0;
-  const isAtEnd = slideIndex === TOTAL_SLIDES - 1 && stageIndex === slide.totalStages - 1;
+  const isAtStart = slideIndex === 0;
+  const isAtEnd = slideIndex === TOTAL_SLIDES - 1;
 
   return (
     <>
@@ -84,14 +84,14 @@ export const PresenterControls: React.FC<PresenterControlsProps> = ({
             idleDimmed ? 'opacity-45 hover:opacity-100' : 'opacity-100'
           }`}
         >
-          {/* Prev / Next */}
+          {/* Prev / Next Slide */}
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={onPrev}
               disabled={isAtStart}
-              aria-label="Previous stage or slide"
-              title="Previous (Left Arrow)"
+              aria-label="Previous slide"
+              title="Previous slide (Left Arrow / PageUp)"
               className="flex h-9 w-9 items-center justify-center rounded-lg text-[#F4F7FB] transition-colors hover:bg-[#1B2440] disabled:opacity-30 cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -100,8 +100,8 @@ export const PresenterControls: React.FC<PresenterControlsProps> = ({
               type="button"
               onClick={onNext}
               disabled={isAtEnd}
-              aria-label="Next stage or slide"
-              title="Next (Right Arrow / Space)"
+              aria-label="Next slide"
+              title="Next slide (Right Arrow / Space / Enter)"
               className="flex h-9 w-9 items-center justify-center rounded-lg text-[#F4F7FB] transition-colors hover:bg-[#1B2440] disabled:opacity-30 cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />

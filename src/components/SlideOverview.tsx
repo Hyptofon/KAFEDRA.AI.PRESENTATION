@@ -28,7 +28,7 @@ export const SlideOverview: React.FC<SlideOverviewProps> = ({
         <div>
           <h2 className="text-2xl font-bold text-[#F4F7FB]">Kafedra.AI — Slide Overview</h2>
           <p className="mt-1 text-sm text-[#AEB9CC]">
-            {TOTAL_SLIDES} slides · Keyboard: Arrows / Space to advance · PageUp/PageDown for slides · F fullscreen · R replay · H hide controls
+            {TOTAL_SLIDES} slides · Arrows / Space / Enter: change slide · Scenes animate automatically · R replay · F fullscreen · H hide controls
           </p>
         </div>
         <button

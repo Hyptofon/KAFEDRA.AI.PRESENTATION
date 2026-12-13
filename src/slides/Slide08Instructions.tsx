@@ -15,20 +15,27 @@ const RULES = [
   { id: 5, text: 'Admit when information is missing.', effect: 'Triggers a clear fallback when evidence is absent.' },
 ];
 
-export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
+export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion, replayNonce }) => {
   const [selectedRule, setSelectedRule] = useState<number>(0);
   const [scenario, setScenario] = useState<'available' | 'missing'>('available');
+  const [manualOverride, setManualOverride] = useState<boolean>(false);
 
   useEffect(() => {
+    setManualOverride(false);
+    setScenario('available');
+  }, [replayNonce]);
+
+  useEffect(() => {
+    if (manualOverride) return;
     if (stage >= 3) {
       setScenario('missing');
     } else if (stage >= 2) {
       setScenario('available');
     }
-  }, [stage]);
+  }, [stage, manualOverride]);
 
   const rulesActivated = stage >= 1;
-  const showFormation = stage >= 2;
+  const showFormation = stage >= 2 || manualOverride;
   const isMissing = scenario === 'missing';
 
   return (
@@ -48,7 +55,10 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
       <div className="absolute top-12 right-16 z-30 flex items-center gap-2 rounded-xl border border-[#4F8CFF]/30 bg-[#151C2F] p-1">
         <button
           type="button"
-          onClick={() => setScenario('available')}
+          onClick={() => {
+            setManualOverride(true);
+            setScenario('available');
+          }}
           className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
             scenario === 'available'
               ? 'bg-[#4F8CFF] text-[#0B1020]'
@@ -59,7 +69,10 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
         </button>
         <button
           type="button"
-          onClick={() => setScenario('missing')}
+          onClick={() => {
+            setManualOverride(true);
+            setScenario('missing');
+          }}
           className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
             scenario === 'missing'
               ? 'bg-[#F5B841] text-[#0B1020]'

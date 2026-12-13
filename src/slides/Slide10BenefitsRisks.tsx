@@ -4,26 +4,33 @@ import { ArrowRight, FileCheck, AlertCircle, Sparkles, ShieldAlert, Users } from
 import { AiCore } from '../components/visuals/AiCore';
 import type { SlideProps } from './types';
 
-export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
+export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotion, replayNonce }) => {
   const [focusSide, setFocusSide] = useState<'both' | 'benefits' | 'risks'>('both');
   const [promptMode, setPromptMode] = useState<'vague' | 'specific'>('vague');
+  const [manualPromptOverride, setManualPromptOverride] = useState<boolean>(false);
 
   useEffect(() => {
+    setManualPromptOverride(false);
+    setPromptMode('vague');
+  }, [replayNonce]);
+
+  useEffect(() => {
+    if (manualPromptOverride) return;
     if (stage >= 4) {
       setPromptMode('specific');
     } else {
       setPromptMode('vague');
     }
-  }, [stage]);
+  }, [stage, manualPromptOverride]);
 
   const showFaster = stage >= 0;
   const showRepetitive = stage >= 1;
   const showMissingData = stage >= 2;
-  const showPromptCompare = stage >= 3;
+  const showPromptCompare = stage >= 3 || manualPromptOverride;
   const showHumanCheck = stage >= 4;
   const showBalance = stage >= 5;
 
-  const effectivePromptMode = stage >= 3 ? promptMode : 'vague';
+  const effectivePromptMode = showPromptCompare ? promptMode : 'vague';
 
   return (
     <div className="relative h-full w-full overflow-hidden">
@@ -178,7 +185,10 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
               <div className="flex items-center gap-1 rounded-lg bg-[#0B1020] p-1 border border-[#4F8CFF]/25">
                 <button
                   type="button"
-                  onClick={() => setPromptMode('vague')}
+                  onClick={() => {
+                    setManualPromptOverride(true);
+                    setPromptMode('vague');
+                  }}
                   className={`rounded px-2.5 py-1 text-xs font-semibold cursor-pointer ${
                     effectivePromptMode === 'vague'
                       ? 'bg-[#F5B841] text-[#0B1020]'
@@ -189,7 +199,10 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
                 </button>
                 <button
                   type="button"
-                  onClick={() => setPromptMode('specific')}
+                  onClick={() => {
+                    setManualPromptOverride(true);
+                    setPromptMode('specific');
+                  }}
                   className={`rounded px-2.5 py-1 text-xs font-semibold cursor-pointer ${
                     effectivePromptMode === 'specific'
                       ? 'bg-[#7BE7FF] text-[#0B1020]'

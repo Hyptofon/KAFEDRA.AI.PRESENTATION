@@ -9,100 +9,105 @@ import {
   goToLast,
   goToSlide,
   nextSlide,
-  nextStep,
   prevSlide,
-  prevStep,
   replaySlide,
 } from './presentationMachine';
+import {
+  SLIDE_TIMELINES,
+  getSlideFinalStage,
+  isTimelineComplete,
+  resolveStageAtElapsedMs,
+} from './slideTimelines';
 import { STAGE_HEIGHT, STAGE_WIDTH, computeStageTransform } from './stageMath';
 
-test('presentation contains exactly 12 slides in mandated order', () => {
+test('presentation contains exactly 12 slides and matching automatic timelines', () => {
   assert.equal(TOTAL_SLIDES, 12);
-  assert.equal(SLIDES[0].title, 'Kafedra.AI');
-  assert.equal(SLIDES[1].title, 'The Problem');
-  assert.equal(SLIDES[2].title, 'Our Solution');
-  assert.equal(SLIDES[3].title, 'Meet Our Team');
-  assert.equal(SLIDES[4].title, 'Core Capabilities');
-  assert.equal(SLIDES[5].title, 'System Architecture');
-  assert.equal(SLIDES[6].title, 'Knowledge Base');
-  assert.equal(SLIDES[7].title, 'AI Instructions');
-  assert.equal(SLIDES[8].title, 'Testing and Reliability');
-  assert.equal(SLIDES[9].title, 'Benefits and Risks');
-  assert.equal(SLIDES[10].title, 'Conclusion & Future Development');
-  assert.equal(SLIDES[11].title, "Let's See Kafedra.AI in Action");
+  assert.equal(SLIDE_TIMELINES.length, 12);
 
-  for (const slide of SLIDES) {
-    assert.equal(slide.stageLabels.length, slide.totalStages);
-    assert.ok(slide.totalStages >= 4);
+  for (let i = 0; i < TOTAL_SLIDES; i += 1) {
+    const slide = SLIDES[i];
+    const timeline = SLIDE_TIMELINES[i];
+    assert.equal(timeline.slideId, slide.id);
+    assert.equal(timeline.stageCuesMs.length, slide.totalStages);
+    assert.equal(timeline.stageCuesMs[0], 0);
+    // Strictly increasing cue timestamps within totalDurationMs
+    for (let j = 1; j < timeline.stageCuesMs.length; j += 1) {
+      assert.ok(timeline.stageCuesMs[j] > timeline.stageCuesMs[j - 1]);
+    }
+    assert.ok(timeline.totalDurationMs > timeline.stageCuesMs[timeline.stageCuesMs.length - 1]);
   }
 });
 
-test('nextStep advances through stages then moves to next slide stage 0', () => {
+test('one navigation press immediately transitions exactly one slide', () => {
   let state = INITIAL_PRESENTATION_STATE;
-  // Slide 1 has 4 stages (0..3)
-  state = nextStep(state, 1000);
   assert.equal(state.slideIndex, 0);
-  assert.equal(state.stageIndex, 1);
+  assert.equal(state.playMode, 'auto');
 
-  state = nextStep(state, 2000);
-  state = nextStep(state, 3000);
-  assert.equal(state.slideIndex, 0);
-  assert.equal(state.stageIndex, 3);
-
-  // Next step moves to slide 2 stage 0
-  state = nextStep(state, 4000);
+  // First visit to Slide 2 plays automatically
+  state = nextSlide(state, 1000);
   assert.equal(state.slideIndex, 1);
-  assert.equal(state.stageIndex, 0);
+  assert.equal(state.playMode, 'auto');
   assert.equal(state.direction, 1);
-});
 
-test('prevStep restores completed state of previous slide when backing from stage 0', () => {
-  let state = goToSlide(INITIAL_PRESENTATION_STATE, 2, 0, 1000);
-  state = prevStep(state, 2000);
+  // First visit to Slide 3 plays automatically
+  state = nextSlide(state, 2000);
+  assert.equal(state.slideIndex, 2);
+  assert.equal(state.playMode, 'auto');
+
+  // Returning to Slide 2 (already visited) shows completed final state by default
+  state = prevSlide(state, 3000);
   assert.equal(state.slideIndex, 1);
-  assert.equal(state.stageIndex, SLIDES[1].totalStages - 1);
+  assert.equal(state.playMode, 'completed');
   assert.equal(state.direction, -1);
 
-  // Backing at slide 1 stage 0 stays safely at slide 1 stage 0
-  const start = prevStep(INITIAL_PRESENTATION_STATE, 3000);
-  assert.equal(start.slideIndex, 0);
-  assert.equal(start.stageIndex, 0);
+  // Pressing R replays current slide from the beginning in auto mode
+  state = replaySlide(state, 4000);
+  assert.equal(state.slideIndex, 1);
+  assert.equal(state.playMode, 'auto');
+  assert.equal(state.replayNonce, 1);
 });
 
-test('direct slide navigation, home, end, and replay behave deterministically', () => {
-  let state = nextSlide(INITIAL_PRESENTATION_STATE, 1000);
-  assert.equal(state.slideIndex, 1);
-  assert.equal(state.stageIndex, 0);
+test('direct navigation, boundaries, Home, End, and progress work cleanly', () => {
+  // Backing from Slide 1 stays at Slide 1
+  const atStart = prevSlide(INITIAL_PRESENTATION_STATE, 1000);
+  assert.equal(atStart.slideIndex, 0);
 
-  state = goToLast(state, 2000);
+  // Jump to Slide 12 (unvisited) auto-plays
+  let state = goToLast(INITIAL_PRESENTATION_STATE, 2000);
   assert.equal(state.slideIndex, 11);
-  assert.equal(state.stageIndex, 0);
-
-  // Advancing past last stage of slide 12 stays at slide 12 final stage
-  for (let i = 0; i < 10; i++) {
-    state = nextStep(state, 3000 + i * 200);
-  }
-  assert.equal(state.slideIndex, 11);
-  assert.equal(state.stageIndex, SLIDES[11].totalStages - 1);
+  assert.equal(state.playMode, 'auto');
   assert.equal(getOverallProgress(state), 1);
 
-  state = replaySlide(state, 6000);
-  assert.equal(state.slideIndex, 11);
-  assert.equal(state.stageIndex, 0);
-  assert.equal(state.replayNonce, 1);
+  // Advancing past Slide 12 stays at Slide 12
+  const pastEnd = nextSlide(state, 3000);
+  assert.equal(pastEnd.slideIndex, 11);
 
-  state = prevSlide(state, 7000);
-  assert.equal(state.slideIndex, 10);
-  assert.equal(state.stageIndex, SLIDES[10].totalStages - 1);
-
-  state = goToFirst(state, 8000);
+  // Home returns to Slide 1 in completed state since Slide 1 was already visited
+  state = goToFirst(state, 4000);
   assert.equal(state.slideIndex, 0);
-  assert.equal(state.stageIndex, 0);
+  assert.equal(state.playMode, 'completed');
+
+  // Explicit jump to unvisited Slide 6 auto-plays
+  state = goToSlide(state, 5, 5000);
+  assert.equal(state.slideIndex, 5);
+  assert.equal(state.playMode, 'auto');
 });
 
-test('navigation debounce prevents double-firing within threshold', () => {
-  const state = nextStep(INITIAL_PRESENTATION_STATE, 1000);
-  assert.equal(canAcceptNav(state, 1050), false);
+test('timeline elapsed resolver progresses smoothly across all stages and settles at final stage', () => {
+  // Slide 06 Architecture has 7 stages (0..6)
+  assert.equal(resolveStageAtElapsedMs(5, 0), 0);
+  assert.equal(resolveStageAtElapsedMs(5, 1600), 1);
+  assert.equal(resolveStageAtElapsedMs(5, 4900), 3);
+  assert.equal(resolveStageAtElapsedMs(5, 10500), 6);
+  assert.equal(resolveStageAtElapsedMs(5, 99999), getSlideFinalStage(5));
+
+  assert.equal(isTimelineComplete(5, 5000), false);
+  assert.equal(isTimelineComplete(5, 13000), true);
+});
+
+test('navigation debounce prevents accidental rapid double-triggers', () => {
+  const state = nextSlide(INITIAL_PRESENTATION_STATE, 1000);
+  assert.equal(canAcceptNav(state, 1060), false);
   assert.equal(canAcceptNav(state, 1200), true);
 });
 

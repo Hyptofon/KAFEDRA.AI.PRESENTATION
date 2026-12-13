@@ -12,12 +12,11 @@ import {
   goToLast,
   goToSlide,
   nextSlide,
-  nextStep,
   prevSlide,
-  prevStep,
   replaySlide,
   type PresentationState,
 } from './engine/presentationMachine';
+import { useSlideTimeline } from './hooks/useSlideTimeline';
 import { PresentationStage } from './components/PresentationStage';
 import { PresenterControls } from './components/PresenterControls';
 import { SlideOverview } from './components/SlideOverview';
@@ -33,8 +32,19 @@ export default function App() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
+  // Dedicated automatic cinematic scene playback decoupled from slide navigation
+  const { stageIndex, jumpToStage } = useSlideTimeline({
+    slideIndex: state.slideIndex,
+    playMode: state.playMode,
+    replayNonce: state.replayNonce,
+    reducedMotion,
+  });
+
   const dispatchNav = useCallback(
-    (updater: (prev: PresentationState, now: number) => PresentationState, bypassDebounce = false) => {
+    (
+      updater: (prev: PresentationState, now: number) => PresentationState,
+      bypassDebounce = false
+    ) => {
       const now = Date.now();
       setState((prev) => {
         if (!bypassDebounce && !canAcceptNav(prev, now)) return prev;
@@ -82,7 +92,7 @@ export default function App() {
     };
   }, []);
 
-  // Full classroom presenter keyboard bindings
+  // 1-press = 1-slide presenter keyboard bindings (never blocked by active scene animations)
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.repeat) return;
@@ -107,23 +117,17 @@ export default function App() {
 
       switch (event.key) {
         case 'ArrowRight':
+        case 'PageDown':
           event.preventDefault();
-          dispatchNav(nextStep);
+          dispatchNav(nextSlide);
           break;
         case ' ':
         case 'Enter':
           if (isInteractiveTarget) return;
           event.preventDefault();
-          dispatchNav(nextStep);
-          break;
-        case 'ArrowLeft':
-          event.preventDefault();
-          dispatchNav(prevStep);
-          break;
-        case 'PageDown':
-          event.preventDefault();
           dispatchNav(nextSlide);
           break;
+        case 'ArrowLeft':
         case 'PageUp':
           event.preventDefault();
           dispatchNav(prevSlide);
@@ -169,7 +173,7 @@ export default function App() {
     <div className="relative h-screen w-screen overflow-hidden bg-[#0B1020]">
       <PresentationStage
         slideIndex={state.slideIndex}
-        stageIndex={state.stageIndex}
+        stageIndex={stageIndex}
         direction={state.direction}
         replayNonce={state.replayNonce}
         reducedMotion={reducedMotion}
@@ -177,17 +181,15 @@ export default function App() {
 
       <PresenterControls
         slideIndex={state.slideIndex}
-        stageIndex={state.stageIndex}
+        stageIndex={stageIndex}
         progress={getOverallProgress(state)}
         visible={controlsVisible}
         idleDimmed={idleDimmed}
         isFullscreen={isFullscreen}
         reducedMotion={reducedMotion}
-        onPrev={() => dispatchNav(prevStep, true)}
-        onNext={() => dispatchNav(nextStep, true)}
-        onSelectStage={(stageIdx) =>
-          dispatchNav((prev, now) => goToSlide(prev, prev.slideIndex, stageIdx, now), true)
-        }
+        onPrev={() => dispatchNav(prevSlide, true)}
+        onNext={() => dispatchNav(nextSlide, true)}
+        onSelectStage={jumpToStage}
         onReplay={() => dispatchNav(replaySlide, true)}
         onOpenOverview={() => setOverviewOpen(true)}
         onToggleFullscreen={toggleFullscreen}
@@ -198,7 +200,7 @@ export default function App() {
       <SlideOverview
         open={overviewOpen}
         currentSlideIndex={state.slideIndex}
-        onSelectSlide={(idx) => dispatchNav((prev, now) => goToSlide(prev, idx, 0, now), true)}
+        onSelectSlide={(idx) => dispatchNav((prev, now) => goToSlide(prev, idx, now), true)}
         onClose={() => setOverviewOpen(false)}
       />
     </div>

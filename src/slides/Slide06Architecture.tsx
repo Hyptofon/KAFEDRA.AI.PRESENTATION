@@ -47,7 +47,7 @@ const FLOW_STEPS: Array<{ step: number; module: ArchModuleId; label: string }> =
   { step: 5, module: 'answer', label: '6. Streamed Answer with Sources returns via Go Backend to User' },
 ];
 
-export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
+export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion, replayNonce }) => {
   const [selectedModule, setSelectedModule] = useState<ArchModuleId | null>(null);
   const [flowStep, setFlowStep] = useState<number>(-1);
   const [flowRunId, setFlowRunId] = useState<number>(0);
@@ -58,19 +58,24 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
   const showHybrid = stage >= 3;
   const showOpenRouter = stage >= 4;
   const showAdmin = stage >= 5;
-  const showFullDemo = stage >= 6;
+  const showFullDemo = stage >= 6 || flowRunId > 0;
 
-  // Automatically animate the sequential question flow when entering stage 6 or clicking "Run Question Flow"
   useEffect(() => {
-    if (!showFullDemo && flowRunId === 0) {
+    setSelectedModule(null);
+    setFlowRunId(0);
+    setFlowStep(-1);
+  }, [replayNonce]);
+
+  // Automatically animate the sequential question flow once assembled or when clicking "Run Question Flow"
+  useEffect(() => {
+    if (!showFullDemo) {
       setFlowStep(-1);
       return;
     }
-    if (!showFullDemo) return;
 
     let current = 0;
     setFlowStep(0);
-    const intervalMs = reducedMotion ? 400 : 1250;
+    const intervalMs = reducedMotion ? 450 : 1250;
     const timer = window.setInterval(() => {
       current += 1;
       if (current >= FLOW_STEPS.length) {
@@ -125,8 +130,7 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
         <button
           type="button"
           onClick={() => setFlowRunId((n) => n + 1)}
-          disabled={!showFullDemo && stage < 4}
-          className="inline-flex items-center gap-2.5 rounded-xl border border-[#7BE7FF]/55 bg-[#1B2440] px-5 py-2.5 text-sm font-semibold text-[#F4F7FB] transition-colors hover:bg-[#4F8CFF]/25 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2.5 rounded-xl border border-[#7BE7FF]/55 bg-[#1B2440] px-5 py-2.5 text-sm font-semibold text-[#F4F7FB] transition-colors hover:bg-[#4F8CFF]/25 cursor-pointer whitespace-nowrap"
         >
           <Play className="h-4 w-4 text-[#7BE7FF]" aria-hidden="true" />
           Run Question Flow

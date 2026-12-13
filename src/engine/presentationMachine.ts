@@ -1,22 +1,27 @@
 import { SLIDES, TOTAL_SLIDES } from './slidesConfig';
 
+export type SlidePlayMode = 'auto' | 'completed';
+
 export interface PresentationState {
-  /** Zero-based index (0..11) */
+  /** Zero-based slide index (0..11) */
   slideIndex: number;
-  /** Zero-based stage within current slide (0..totalStages - 1) */
-  stageIndex: number;
   /** Direction of last slide move for directional continuity transitions */
   direction: 1 | -1;
-  /** Monotonic counter incremented on replay so scenes cleanly restart */
+  /** Whether the current slide should auto-play its full cinematic timeline or show its completed final state */
+  playMode: SlidePlayMode;
+  /** Unique list of slide indices already visited during this session */
+  visitedSlides: readonly number[];
+  /** Monotonic counter incremented on replay so scenes cleanly restart from 0ms */
   replayNonce: number;
-  /** Timestamp of last step change to guard against accidental rapid double-triggers */
+  /** Timestamp of last slide change to guard against accidental rapid double-triggers */
   lastNavAt: number;
 }
 
 export const INITIAL_PRESENTATION_STATE: PresentationState = {
   slideIndex: 0,
-  stageIndex: 0,
   direction: 1,
+  playMode: 'auto',
+  visitedSlides: [0],
   replayNonce: 0,
   lastNavAt: 0,
 };
@@ -28,116 +33,84 @@ export function getSlideMaxStage(slideIndex: number): number {
   return SLIDES[clamped].totalStages - 1;
 }
 
-export function canAcceptNav(state: PresentationState, nowMs: number, minIntervalMs = MIN_NAV_INTERVAL_MS): boolean {
+export function canAcceptNav(
+  state: PresentationState,
+  nowMs: number,
+  minIntervalMs = MIN_NAV_INTERVAL_MS
+): boolean {
   if (minIntervalMs <= 0) return true;
   return nowMs - state.lastNavAt >= minIntervalMs;
 }
 
-export function nextStep(state: PresentationState, nowMs = Date.now()): PresentationState {
-  const maxStage = getSlideMaxStage(state.slideIndex);
-  if (state.stageIndex < maxStage) {
-    return {
-      ...state,
-      stageIndex: state.stageIndex + 1,
-      direction: 1,
-      lastNavAt: nowMs,
-    };
+function transitionToSlide(
+  state: PresentationState,
+  targetIndex: number,
+  nowMs: number,
+  forceAutoPlay = false
+): PresentationState {
+  const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, targetIndex));
+  if (clamped === state.slideIndex && !forceAutoPlay) {
+    return state;
   }
-  if (state.slideIndex < TOTAL_SLIDES - 1) {
-    return {
-      ...state,
-      slideIndex: state.slideIndex + 1,
-      stageIndex: 0,
-      direction: 1,
-      lastNavAt: nowMs,
-    };
-  }
-  return state;
+
+  const alreadyVisited = state.visitedSlides.includes(clamped);
+  const nextVisited = alreadyVisited ? state.visitedSlides : [...state.visitedSlides, clamped];
+  const direction: 1 | -1 = clamped >= state.slideIndex ? 1 : -1;
+
+  // First visit automatically plays full cinematic sequence; revisiting a viewed slide
+  // displays its completed final state by default so the presenter never has to wait.
+  const playMode: SlidePlayMode = forceAutoPlay ? 'auto' : alreadyVisited ? 'completed' : 'auto';
+
+  return {
+    ...state,
+    slideIndex: clamped,
+    direction,
+    playMode,
+    visitedSlides: nextVisited,
+    replayNonce: forceAutoPlay ? state.replayNonce + 1 : state.replayNonce,
+    lastNavAt: nowMs,
+  };
 }
 
-export function prevStep(state: PresentationState, nowMs = Date.now()): PresentationState {
-  if (state.stageIndex > 0) {
-    return {
-      ...state,
-      stageIndex: state.stageIndex - 1,
-      direction: -1,
-      lastNavAt: nowMs,
-    };
-  }
-  if (state.slideIndex > 0) {
-    const prevSlideIndex = state.slideIndex - 1;
-    return {
-      ...state,
-      slideIndex: prevSlideIndex,
-      // Restore completed readable state when returning to a previous slide
-      stageIndex: getSlideMaxStage(prevSlideIndex),
-      direction: -1,
-      lastNavAt: nowMs,
-    };
-  }
-  return state;
-}
-
+/** One navigation action = one slide advance. Never stalls on internal animation stages. */
 export function nextSlide(state: PresentationState, nowMs = Date.now()): PresentationState {
   if (state.slideIndex >= TOTAL_SLIDES - 1) return state;
-  return {
-    ...state,
-    slideIndex: state.slideIndex + 1,
-    stageIndex: 0,
-    direction: 1,
-    lastNavAt: nowMs,
-  };
+  return transitionToSlide(state, state.slideIndex + 1, nowMs, false);
 }
 
+/** One navigation action = one slide back. Restores completed final state for visited slides. */
 export function prevSlide(state: PresentationState, nowMs = Date.now()): PresentationState {
   if (state.slideIndex <= 0) return state;
-  const target = state.slideIndex - 1;
-  return {
-    ...state,
-    slideIndex: target,
-    stageIndex: getSlideMaxStage(target),
-    direction: -1,
-    lastNavAt: nowMs,
-  };
+  return transitionToSlide(state, state.slideIndex - 1, nowMs, false);
 }
 
 export function goToSlide(
   state: PresentationState,
   targetSlideIndex: number,
-  targetStageIndex = 0,
-  nowMs = Date.now()
+  nowMs = Date.now(),
+  forceAutoPlay = false
 ): PresentationState {
-  const clampedSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, targetSlideIndex));
-  const maxStage = getSlideMaxStage(clampedSlide);
-  const clampedStage = Math.max(0, Math.min(maxStage, targetStageIndex));
-  const direction: 1 | -1 = clampedSlide >= state.slideIndex ? 1 : -1;
-  return {
-    ...state,
-    slideIndex: clampedSlide,
-    stageIndex: clampedStage,
-    direction,
-    lastNavAt: nowMs,
-  };
+  return transitionToSlide(state, targetSlideIndex, nowMs, forceAutoPlay);
 }
 
 export function goToFirst(state: PresentationState, nowMs = Date.now()): PresentationState {
-  return goToSlide(state, 0, 0, nowMs);
+  return transitionToSlide(state, 0, nowMs, false);
 }
 
 export function goToLast(state: PresentationState, nowMs = Date.now()): PresentationState {
-  return goToSlide(state, TOTAL_SLIDES - 1, 0, nowMs);
+  return transitionToSlide(state, TOTAL_SLIDES - 1, nowMs, false);
 }
 
+/** Replays the current slide's complete automatic animation sequence from the beginning. */
 export function replaySlide(state: PresentationState, nowMs = Date.now()): PresentationState {
   return {
     ...state,
-    stageIndex: 0,
+    playMode: 'auto',
     replayNonce: state.replayNonce + 1,
     lastNavAt: nowMs,
   };
 }
 
 export function getOverallProgress(state: PresentationState): number {
-  const totalSlideProgress = state.slideIndex + (state.stageIndex + 1) / SLIDES[state.slideIndex].totalStages;
-  return Math.max(0, Math.min(1, totalSlideProgress / TOTAL_SLIDES));
+  return Math.max(0, Math.min(1, (state.slideIndex + 1) / TOTAL_SLIDES));
 }
