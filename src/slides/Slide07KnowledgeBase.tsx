@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Play, UploadCloud, ScanText, Layers, Database, Search, Link2 } from 'lucide-react';
+import { Play, UploadCloud, ScanText, Layers, Database, Search, CheckCircle2 } from 'lucide-react';
 import { AcademicDocument, type DocFormat } from '../components/visuals/DocumentObjects';
 import { DataConnection } from '../components/visuals/DataPacket';
 import { TeamCharacter } from '../components/visuals/TeamCharacters';
@@ -10,10 +10,10 @@ const FORMATS: DocFormat[] = ['PDF', 'DOCX', 'XLSX', 'TXT'];
 
 const PIPELINE_STEPS = [
   { key: 'upload', label: 'Upload', minStage: 1, Icon: UploadCloud },
-  { key: 'extract', label: 'Extract', minStage: 2, Icon: ScanText },
-  { key: 'chunk', label: 'Chunk', minStage: 3, Icon: Layers },
-  { key: 'index', label: 'Index', minStage: 4, Icon: Database },
-  { key: 'search', label: 'Search', minStage: 5, Icon: Search },
+  { key: 'extract', label: 'Read & Scan', minStage: 2, Icon: ScanText },
+  { key: 'chunk', label: 'Split Sections', minStage: 3, Icon: Layers },
+  { key: 'index', label: 'Save', minStage: 4, Icon: Database },
+  { key: 'search', label: 'Find Info', minStage: 5, Icon: Search },
 ];
 
 export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
@@ -36,12 +36,12 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
     <div className="relative h-full w-full overflow-hidden">
       {/* Header */}
       <div className="absolute top-11 left-16 z-30">
-        <div className="text-sm font-mono text-[#7BE7FF]/80">07 · Document Processing Pipeline</div>
+        <div className="text-sm font-mono text-[#7BE7FF]/80">07 · Preparing Documents</div>
         <h2 className="mt-1 text-[44px] font-bold tracking-tight text-[#F4F7FB]">
           Knowledge Base
         </h2>
         <p className="mt-0.5 text-[20px] font-medium text-[#7BE7FF]">
-          From files to searchable knowledge.
+          How university files become easy to search.
         </p>
       </div>
 
@@ -119,17 +119,11 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
           <DataConnection d="M 1110 440 L 1190 440" color="#4F8CFF" packetColor="#7BE7FF" reducedMotion={reducedMotion} />
         )}
         {isIndex && (
-          <DataConnection d="M 1495 440 L 1565 440" color="#7BE7FF" packetColor="#34D399" reducedMotion={reducedMotion} />
-        )}
-
-        {/* Stage 6 — Source Traceability Beam from Retrieved Chunk back to Original Document! */}
-        {isTrace && (
           <DataConnection
-            d="M 1695 570 C 1695 720, 225 720, 225 565"
-            color="#34D399"
-            packetColor="#7BE7FF"
-            strokeWidth={2.8}
-            duration={2.6}
+            d="M 1495 440 L 1565 440"
+            color={isTrace ? '#34D399' : '#7BE7FF'}
+            packetColor="#34D399"
+            strokeWidth={isTrace ? 2.8 : 2.2}
             reducedMotion={reducedMotion}
           />
         )}
@@ -166,11 +160,11 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
           />
         </div>
         <div className="mt-3 text-center text-xs text-[#AEB9CC]">
-          {isUpload ? 'File accepted into ingestion queue' : 'Andrii collects academic documents'}
+          {isUpload ? 'File uploaded and ready to read' : 'Andrii gathers official university files'}
         </div>
       </motion.div>
 
-      {/* Column 2: Text Extraction & Selective OCR */}
+      {/* Column 2: Text Reading & Scanned Pages (OCR) */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: isExtract ? 1 : 0.22, y: isExtract ? 0 : 20 }}
@@ -179,11 +173,11 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
           stage === 2 ? 'border-[#7BE7FF] bg-[#1B2440]/95 shadow-xl' : 'border-[#4F8CFF]/30 bg-[#151C2F]/90'
         }`}
       >
-        <div className="text-xs font-mono text-[#7BE7FF]">2. TEXT EXTRACTION &amp; OCR</div>
+        <div className="text-xs font-mono text-[#7BE7FF]">2. READ TEXT &amp; SCAN (OCR)</div>
         <div className="mt-3 space-y-2.5">
           {/* Digital page extraction */}
           <div className="rounded-xl border border-[#4F8CFF]/30 bg-[#0B1020] p-3">
-            <div className="text-[11px] font-mono text-[#AEB9CC]">Digital PDF / Office Text</div>
+            <div className="text-[11px] font-mono text-[#AEB9CC]">Regular Text Files</div>
             <div className="mt-1.5 space-y-1">
               <div className="h-1.5 w-4/5 rounded bg-[#F4F7FB]/45" />
               <div className="h-1.5 w-full rounded bg-[#AEB9CC]/25" />
@@ -192,7 +186,7 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
 
           {/* Selective OCR for scanned page */}
           <div className="relative overflow-hidden rounded-xl border border-[#7BE7FF]/45 bg-[#0B1020] p-3">
-            <div className="text-[11px] font-mono text-[#7BE7FF]">Selective OCR (Scanned Page)</div>
+            <div className="text-[11px] font-mono text-[#7BE7FF]">Scanned PDF Pages (OCR)</div>
             <div className="mt-2 space-y-1.5">
               <div className="h-1.5 w-3/4 rounded bg-[#7BE7FF]/60" />
               <div className="h-1.5 w-11/12 rounded bg-[#4F8CFF]/50" />
@@ -211,11 +205,11 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
           </div>
         </div>
         <div className="mt-3 text-xs text-[#AEB9CC]">
-          OCR runs selectively when PDF pages are scanned images.
+          Reads text automatically — even from scanned PDF images.
         </div>
       </motion.div>
 
-      {/* Column 3: Structural Chunking */}
+      {/* Column 3: Splitting into Clean Sections */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: isChunk ? 1 : 0.22, y: isChunk ? 0 : 20 }}
@@ -224,20 +218,20 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
           stage === 3 ? 'border-[#7BE7FF] bg-[#1B2440]/95 shadow-xl' : 'border-[#4F8CFF]/30 bg-[#151C2F]/90'
         }`}
       >
-        <div className="text-xs font-mono text-[#7BE7FF]">3. STRUCTURAL CHUNKING</div>
+        <div className="text-xs font-mono text-[#7BE7FF]">3. SPLIT INTO SECTIONS</div>
         <div className="mt-3 space-y-2.5">
           <div className="rounded-lg border border-[#4F8CFF]/45 bg-[#0B1020] p-2.5">
             <div className="flex items-center justify-between text-[11px] font-mono text-[#7BE7FF]">
-              <span>Chunk A · Heading &amp; Section</span>
-              <span>p. 12</span>
+              <span>Section 1 · Topic &amp; Heading</span>
+              <span>Core</span>
             </div>
             <div className="mt-1.5 h-1.5 w-5/6 rounded bg-[#F4F7FB]/35" />
           </div>
 
           <div className="rounded-lg border border-[#34D399]/45 bg-[#0B1020] p-2.5">
             <div className="flex items-center justify-between text-[11px] font-mono text-[#34D399]">
-              <span>Chunk B · Preserved Table</span>
-              <span>p. 14</span>
+              <span>Section 2 · Course Table</span>
+              <span>Table</span>
             </div>
             <div className="mt-1.5 grid grid-cols-3 gap-1">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -248,15 +242,15 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
 
           <div className="rounded-lg border border-[#4F8CFF]/30 bg-[#0B1020] p-2.5">
             <div className="flex items-center justify-between text-[11px] font-mono text-[#AEB9CC]">
-              <span>Chunk C · Programme Rules</span>
-              <span>p. 15</span>
+              <span>Section 3 · Study Rules</span>
+              <span>Rules</span>
             </div>
             <div className="mt-1.5 h-1.5 w-3/4 rounded bg-[#AEB9CC]/30" />
           </div>
         </div>
       </motion.div>
 
-      {/* Column 4: Indexing into PostgreSQL */}
+      {/* Column 4: Save in Knowledge Base */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: isIndex ? 1 : 0.22, y: isIndex ? 0 : 20 }}
@@ -265,13 +259,13 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
           stage === 4 ? 'border-[#7BE7FF] bg-[#1B2440]/95 shadow-xl' : 'border-[#4F8CFF]/30 bg-[#151C2F]/90'
         }`}
       >
-        <div className="text-xs font-mono text-[#7BE7FF]">4. INDEXING · POSTGRESQL</div>
+        <div className="text-xs font-mono text-[#7BE7FF]">4. SAVE &amp; ORGANIZE</div>
         <div className="mt-3 rounded-xl border border-[#4F8CFF]/40 bg-[#0B1020] p-3.5 space-y-2.5">
-          <div className="text-xs font-semibold text-[#F4F7FB]">Vector + Full-Text Storage</div>
+          <div className="text-xs font-semibold text-[#F4F7FB]">PostgreSQL Knowledge Base</div>
           {[
-            { id: 'Chunk A', match: true },
-            { id: 'Chunk B', match: true },
-            { id: 'Chunk C', match: false },
+            { id: 'Section 1', match: true },
+            { id: 'Section 2', match: true },
+            { id: 'Section 3', match: false },
           ].map((row) => (
             <div
               key={row.id}
@@ -284,16 +278,16 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
               }`}
             >
               <span>{row.id}</span>
-              <span className="text-[10px] text-[#7BE7FF]">pgvector + meta</span>
+              <span className="text-[10px] text-[#7BE7FF]">ready to search</span>
             </div>
           ))}
         </div>
         <div className="mt-3 text-xs text-[#AEB9CC]">
-          Source file name and page metadata stay attached to every block.
+          Every section is organized so the assistant can find it in seconds.
         </div>
       </motion.div>
 
-      {/* Column 5: Search & Source Traceability */}
+      {/* Column 5: Find Relevant Info */}
       <motion.div
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: isSearch ? 1 : 0.22, x: isSearch ? 0 : 20 }}
@@ -302,28 +296,28 @@ export const Slide07KnowledgeBase: React.FC<SlideProps> = ({ stage, reducedMotio
           isSearch ? 'border-[#34D399]/70 bg-[#1B2440]/95 shadow-xl' : 'border-[#4F8CFF]/30 bg-[#151C2F]/90'
         }`}
       >
-        <div className="text-xs font-mono text-[#34D399]">5. SEARCH &amp; TRACE</div>
+        <div className="text-xs font-mono text-[#34D399]">5. FIND RELEVANT INFO</div>
         <div className="mt-3 rounded-lg border border-[#4F8CFF]/35 bg-[#0B1020] p-2.5 text-xs text-[#F4F7FB]">
-          Query: “Which subjects are mandatory?”
+          Question: “Which subjects are mandatory?”
         </div>
         <div className="mt-3 space-y-2">
           <div className="rounded-lg border border-[#34D399]/60 bg-[#34D399]/10 p-2.5">
             <div className="flex items-center justify-between text-xs font-semibold text-[#F4F7FB]">
-              <span>Retrieved Chunk B</span>
-              <Link2 className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+              <span>Matched: Section 2</span>
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
             </div>
             <div className="mt-1 font-mono text-[11px] text-[#7BE7FF]">
-              Source: {selectedFormat} · p. 14
+              Used to answer your question
             </div>
           </div>
           <div className="rounded-lg border border-[#7BE7FF]/45 bg-[#4F8CFF]/10 p-2.5 text-xs text-[#F4F7FB]">
-            Retrieved Chunk A
-            <div className="mt-0.5 font-mono text-[11px] text-[#AEB9CC]">Semantic + Keyword hit</div>
+            Matched: Section 1
+            <div className="mt-0.5 font-mono text-[11px] text-[#AEB9CC]">Matched by meaning &amp; words</div>
           </div>
         </div>
         {isTrace && (
           <div className="mt-3 text-xs font-semibold text-[#34D399]">
-            Traced back to original document
+            Relevant sections sent to AI
           </div>
         )}
       </motion.div>

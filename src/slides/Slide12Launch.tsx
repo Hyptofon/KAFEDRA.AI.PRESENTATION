@@ -5,9 +5,9 @@ import type { SlideProps } from './types';
 
 const CONVERGING_ARTIFACTS = [
   { label: 'PDF · DOCX · XLSX · TXT', startX: 280, startY: 230 },
-  { label: 'Hybrid RAG Search', startX: 1640, startY: 230 },
-  { label: 'AI Instructions', startX: 300, startY: 760 },
-  { label: 'Verified Sources', startX: 1620, startY: 760 },
+  { label: 'Smart Document Search', startX: 1640, startY: 230 },
+  { label: 'AI Rules', startX: 300, startY: 760 },
+  { label: 'Fast Answers', startX: 1620, startY: 760 },
 ];
 
 const PHRASES = ['Real questions.', 'Real documents.', 'Real answers.'];

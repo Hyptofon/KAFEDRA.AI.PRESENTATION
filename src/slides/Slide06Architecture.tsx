@@ -9,42 +9,42 @@ type ArchModuleId = 'frontend' | 'backend' | 'hybrid' | 'postgres' | 'openrouter
 
 const MODULE_INFO: Record<ArchModuleId, { title: string; summary: string }> = {
   frontend: {
-    title: 'Frontend · Astro · React · TypeScript',
-    summary: 'Sends user questions and displays streamed responses with source references.',
+    title: 'Web Interface (Astro & React)',
+    summary: 'Where students type questions and read clear answers.',
   },
   backend: {
-    title: 'Go Backend · HTTP API & SSE Streaming',
-    summary: 'Coordinates Hybrid RAG search, passes retrieved evidence to OpenRouter, and streams answers back.',
+    title: 'Main Server (Go)',
+    summary: 'Connects the website, document search, and AI model into one smooth workflow.',
   },
   hybrid: {
-    title: 'Hybrid RAG · Semantic + Keyword Search',
-    summary: 'Combines meaning-based vector search and exact keyword matching to retrieve the best context.',
+    title: 'Smart Search (Hybrid RAG)',
+    summary: 'Searches both by meaning and by exact words so nothing important is missed.',
   },
   postgres: {
-    title: 'PostgreSQL + pgvector Knowledge Base',
-    summary: 'Stores indexed document chunks, embeddings, full-text indexes, and source metadata.',
+    title: 'Knowledge Base (PostgreSQL)',
+    summary: 'Stores university documents cleanly so the assistant can find the right pages fast.',
   },
   openrouter: {
-    title: 'OpenRouter AI Models',
-    summary: 'Receives the user question together with retrieved document context and system instructions.',
+    title: 'AI Model (via OpenRouter)',
+    summary: 'Reads the student question together with the found document pages and writes a clear reply.',
   },
   admin: {
-    title: 'Admin Panel · Protected Management',
-    summary: 'Separate administrator workflow for uploading documents, reindexing, and configuring models/prompts.',
+    title: 'Staff Admin Panel',
+    summary: 'A protected space for uploading new university documents and adjusting assistant rules.',
   },
   answer: {
-    title: 'Answer with Sources',
-    summary: 'Generated response returned through the Go backend to the user with traceable document sources.',
+    title: 'Clear Answer',
+    summary: 'Returns the final, easy-to-read answer straight back to the student.',
   },
 };
 
 const FLOW_STEPS: Array<{ step: number; module: ArchModuleId; label: string }> = [
-  { step: 0, module: 'frontend', label: '1. User sends question via Frontend' },
-  { step: 1, module: 'backend', label: '2. Go Backend receives request' },
-  { step: 2, module: 'hybrid', label: '3. Hybrid RAG runs Semantic + Keyword search' },
-  { step: 3, module: 'postgres', label: '4. PostgreSQL + pgvector returns relevant document chunks' },
-  { step: 4, module: 'openrouter', label: '5. Go Backend sends question + retrieved context to OpenRouter AI Model' },
-  { step: 5, module: 'answer', label: '6. Streamed Answer with Sources returns via Go Backend to User' },
+  { step: 0, module: 'frontend', label: '1. A student asks a question on the website' },
+  { step: 1, module: 'backend', label: '2. Our Go server receives the question' },
+  { step: 2, module: 'hybrid', label: '3. Smart Search looks by meaning and exact words' },
+  { step: 3, module: 'postgres', label: '4. The Knowledge Base finds the matching document sections' },
+  { step: 4, module: 'openrouter', label: '5. The AI model reads those sections and writes a clear answer' },
+  { step: 5, module: 'answer', label: '6. The clear answer appears on screen for the student' },
 ];
 
 export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion, replayNonce }) => {
@@ -116,12 +116,12 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
     <div className="relative h-full w-full overflow-hidden">
       {/* Header */}
       <div className="absolute top-11 left-16 z-30">
-        <div className="text-sm font-mono text-[#7BE7FF]/80">06 · Architecture Blueprint</div>
+        <div className="text-sm font-mono text-[#7BE7FF]/80">06 · Behind the Scenes</div>
         <h2 className="mt-1 text-[44px] font-bold tracking-tight text-[#F4F7FB]">
-          System Architecture
+          How Kafedra.AI Works
         </h2>
         <p className="mt-0.5 text-[20px] font-medium text-[#7BE7FF]">
-          A custom AI architecture.
+          Built as a custom system — not just a basic chat prompt.
         </p>
       </div>
 
@@ -133,7 +133,7 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
           className="inline-flex items-center gap-2.5 rounded-xl border border-[#7BE7FF]/55 bg-[#1B2440] px-5 py-2.5 text-sm font-semibold text-[#F4F7FB] transition-colors hover:bg-[#4F8CFF]/25 cursor-pointer whitespace-nowrap"
         >
           <Play className="h-4 w-4 text-[#7BE7FF]" aria-hidden="true" />
-          Run Question Flow
+          Watch Answer Journey
         </button>
       </div>
 
@@ -267,21 +267,21 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 text-base font-bold text-[#F4F7FB]">
               <Shield className="h-4 w-4 text-[#8D7CFF]" aria-hidden="true" />
-              Admin Panel
+              Staff Admin Panel
             </span>
             <span className="font-mono text-[11px] text-[#8D7CFF]">Protected</span>
           </div>
           <p className="mt-1.5 text-xs text-[#AEB9CC]">
-            Document uploads · Models · System prompt
+            Upload files · Pick AI model · Edit rules
           </p>
         </button>
 
         <div className="w-[320px] rounded-2xl border border-[#8D7CFF]/35 bg-[#151C2F]/88 p-4">
-          <div className="text-xs font-mono text-[#8D7CFF]">DOCUMENT INGESTION FLOW</div>
+          <div className="text-xs font-mono text-[#8D7CFF]">DOCUMENT PREPARATION</div>
           <div className="mt-1 text-base font-bold text-[#F4F7FB]">
-            Extract · OCR · Chunk · Index
+            Read · Scan · Split · Save
           </div>
-          <div className="mt-1 text-xs text-[#AEB9CC]">Feeds PostgreSQL Knowledge Base</div>
+          <div className="mt-1 text-xs text-[#AEB9CC]">Keeps the Knowledge Base up to date</div>
         </div>
       </motion.div>
 
@@ -301,10 +301,10 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
       >
         <div className="flex items-center gap-2.5">
           <Globe className="h-5 w-5 text-[#7BE7FF]" aria-hidden="true" />
-          <span className="text-xl font-bold text-[#F4F7FB]">Frontend</span>
+          <span className="text-xl font-bold text-[#F4F7FB]">Web Interface</span>
         </div>
-        <div className="mt-2 font-mono text-xs text-[#7BE7FF]">Astro · React · TypeScript</div>
-        <div className="mt-2 text-xs text-[#AEB9CC]">User question input &amp; streamed answer display</div>
+        <div className="mt-2 font-mono text-xs text-[#7BE7FF]">Astro · React</div>
+        <div className="mt-2 text-xs text-[#AEB9CC]">Where students ask questions and read answers</div>
       </motion.button>
 
       {/* Node 2: Go Backend */}
@@ -322,13 +322,13 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
       >
         <div className="flex items-center gap-2.5">
           <Server className="h-5 w-5 text-[#4F8CFF]" aria-hidden="true" />
-          <span className="text-xl font-bold text-[#F4F7FB]">Go Backend</span>
+          <span className="text-xl font-bold text-[#F4F7FB]">Main Server</span>
         </div>
-        <div className="mt-2 font-mono text-xs text-[#7BE7FF]">HTTP API · SSE Streaming</div>
-        <div className="mt-2 text-xs text-[#AEB9CC]">Orchestrates retrieval, prompts &amp; streaming</div>
+        <div className="mt-2 font-mono text-xs text-[#7BE7FF]">Built in Go</div>
+        <div className="mt-2 text-xs text-[#AEB9CC]">Connects search, rules, and AI together</div>
       </motion.button>
 
-      {/* Node 3: Hybrid RAG */}
+      {/* Node 3: Smart Search (Hybrid RAG) */}
       <motion.button
         type="button"
         onClick={() => setSelectedModule(selectedModule === 'hybrid' ? null : 'hybrid')}
@@ -343,29 +343,29 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
       >
         <div className="flex items-center gap-2.5">
           <Search className="h-5 w-5 text-[#7BE7FF]" aria-hidden="true" />
-          <span className="text-xl font-bold text-[#F4F7FB]">Hybrid RAG</span>
+          <span className="text-xl font-bold text-[#F4F7FB]">Smart Search</span>
         </div>
         <div className="mt-2 text-sm font-semibold text-[#7BE7FF]">
-          Semantic Search + Keyword Search
+          By Meaning + By Exact Words
         </div>
         <div className="mt-1.5 text-xs text-[#AEB9CC]">
-          Merges vector &amp; full-text matches into grounded context
+          Hybrid RAG finds the most relevant parts of university files
         </div>
       </motion.button>
 
       {/* Labels on the two Hybrid Search routes */}
       {showHybrid && (
         <>
-          <div className="pointer-events-none absolute left-[955px] top-[622px] z-20 font-mono text-xs text-[#7BE7FF]">
-            Semantic Search
+          <div className="pointer-events-none absolute left-[965px] top-[622px] z-20 font-mono text-xs text-[#7BE7FF]">
+            By Meaning
           </div>
           <div className="pointer-events-none absolute left-[1210px] top-[622px] z-20 font-mono text-xs text-[#4F8CFF]">
-            Keyword Search
+            Exact Words
           </div>
         </>
       )}
 
-      {/* Node 4: PostgreSQL + pgvector Knowledge Base */}
+      {/* Node 4: Knowledge Base (PostgreSQL) */}
       <motion.button
         type="button"
         onClick={() => setSelectedModule(selectedModule === 'postgres' ? null : 'postgres')}
@@ -380,10 +380,10 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
       >
         <div className="flex items-center gap-2.5">
           <Database className="h-5 w-5 text-[#4F8CFF]" aria-hidden="true" />
-          <span className="text-xl font-bold text-[#F4F7FB]">PostgreSQL + pgvector</span>
+          <span className="text-xl font-bold text-[#F4F7FB]">Knowledge Base</span>
         </div>
         <div className="mt-2 text-xs text-[#AEB9CC]">
-          Indexed chunks · Embeddings · Full-text search · Source metadata
+          PostgreSQL + pgvector · Organized document sections for fast search
         </div>
         {/* Visual indexed blocks inside DB */}
         <div className="mt-3 grid grid-cols-4 gap-1.5" aria-hidden="true">
@@ -400,7 +400,7 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
         </div>
       </motion.button>
 
-      {/* Node 5: OpenRouter AI Models (STRICTLY receives Retrieved Context!) */}
+      {/* Node 5: AI Model via OpenRouter (STRICTLY receives Retrieved Context!) */}
       <motion.button
         type="button"
         onClick={() => setSelectedModule(selectedModule === 'openrouter' ? null : 'openrouter')}
@@ -415,13 +415,13 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
       >
         <div className="flex items-center gap-2.5">
           <Sparkles className="h-5 w-5 text-[#7BE7FF]" aria-hidden="true" />
-          <span className="text-xl font-bold text-[#F4F7FB]">OpenRouter AI Models</span>
+          <span className="text-xl font-bold text-[#F4F7FB]">AI Model</span>
         </div>
         <div className="mt-2 text-xs font-mono text-[#7BE7FF]">
-          Question + Retrieved Context + Rules
+          Powered by OpenRouter
         </div>
         <div className="mt-1.5 text-xs text-[#AEB9CC]">
-          Configurable external LLMs generate grounded answers
+          Reads the found pages and writes a clear, friendly answer
         </div>
       </motion.button>
 
@@ -440,10 +440,10 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
       >
         <div className="flex items-center gap-2.5">
           <FileText className="h-5 w-5 text-[#34D399]" aria-hidden="true" />
-          <span className="text-lg font-bold text-[#F4F7FB]">Answer with Sources</span>
+          <span className="text-lg font-bold text-[#F4F7FB]">Clear Answer</span>
         </div>
         <div className="mt-1.5 text-xs text-[#AEB9CC]">
-          Streamed via Go Backend to Frontend with document links
+          Sent straight back to the student in real time
         </div>
       </motion.button>
 
@@ -458,12 +458,12 @@ export const Slide06Architecture: React.FC<SlideProps> = ({ stage, reducedMotion
               </span>
             ) : flowStep >= 0 ? (
               <span>
-                <span className="font-mono text-xs text-[#7BE7FF] mr-3">LIVE FLOW TRACE</span>
+                <span className="font-mono text-xs text-[#7BE7FF] mr-3">STEP BY STEP</span>
                 {FLOW_STEPS[flowStep].label}
               </span>
             ) : (
               <span className="text-[#AEB9CC]">
-                Retrieved document context is always supplied to OpenRouter before an answer is generated.
+                The assistant always reads the found university documents before writing an answer.
               </span>
             )}
           </div>

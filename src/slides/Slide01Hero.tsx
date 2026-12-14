@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { MessageSquare, Search, Link2 } from 'lucide-react';
+import { MessageSquare, Search, Sparkles } from 'lucide-react';
 import { AiCore } from '../components/visuals/AiCore';
 import { AcademicDocument, type DocFormat } from '../components/visuals/DocumentObjects';
 import { DataConnection } from '../components/visuals/DataPacket';
@@ -23,7 +23,7 @@ const ECOSYSTEM_DOCS: Array<{
 const INTERACTION_NODES = [
   { id: 'search', label: 'Search', Icon: Search, x: 520, y: 200, path: 'M 596 235 C 690 270, 775 335, 860 385' },
   { id: 'chat', label: 'Chat', Icon: MessageSquare, x: 1320, y: 200, path: 'M 1320 235 C 1225 270, 1145 335, 1060 385' },
-  { id: 'sources', label: 'Sources', Icon: Link2, x: 960, y: 132, path: 'M 960 198 L 960 288' },
+  { id: 'answers', label: 'Answers', Icon: Sparkles, x: 960, y: 132, path: 'M 960 198 L 960 288' },
 ];
 
 const CONVERGING_POINTS = [

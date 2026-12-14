@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { GraduationCap, Compass, Building2, FileText } from 'lucide-react';
+import { GraduationCap, Compass, Building2, CheckCircle2 } from 'lucide-react';
 import { AiCore } from '../components/visuals/AiCore';
 import { AcademicDocument, type DocFormat } from '../components/visuals/DocumentObjects';
 import { DataConnection } from '../components/visuals/DataPacket';
@@ -78,7 +78,7 @@ export const Slide03Solution: React.FC<SlideProps> = ({ stage, reducedMotion }) 
       >
         <span className="text-[#F4F7FB]">Search across real documents.</span>
         <span aria-hidden="true" className="text-[#4F8CFF]">·</span>
-        <span className="text-[#F4F7FB]">Clear responses with sources.</span>
+        <span className="text-[#F4F7FB]">Fast, clear answers.</span>
       </motion.div>
 
       {/* SVG Flow Connections */}
@@ -205,26 +205,15 @@ export const Slide03Solution: React.FC<SlideProps> = ({ stage, reducedMotion }) 
           </div>
           <p className="mt-3 text-[18px] leading-relaxed text-[#F4F7FB]">
             {activeAudience === 'students' && showAudiences
-              ? 'Available subjects and credit requirements are retrieved directly from the uploaded curriculum and syllabus files.'
+              ? 'Available subjects and credit requirements are found directly inside the uploaded study plans and syllabus files.'
               : activeAudience === 'staff' && showAudiences
-                ? 'Relevant programme updates and department regulations are pulled from indexed documents with traceable file references.'
-                : 'Available academic programmes and specialities are retrieved from the uploaded department documents — e.g., Computer Science and Software Engineering (illustrative example).'}
+                ? 'Programme updates and department rules are found quickly across official university documents.'
+                : 'Available academic programmes and specialities are found right in the department files — e.g., Computer Science and Software Engineering (example).'}
           </p>
 
-          {/* Visible Source References */}
-          <div className="mt-5 border-t border-[#4F8CFF]/20 pt-4">
-            <div className="text-xs font-medium text-[#AEB9CC]">Referenced sources</div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-4 text-sm text-[#7BE7FF]">
-              <span className="inline-flex items-center gap-1.5 font-mono">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                Academic Programme (PDF)
-              </span>
-              <span aria-hidden="true" className="text-[#4F8CFF]">·</span>
-              <span className="inline-flex items-center gap-1.5 font-mono">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                Curriculum Matrix (XLSX)
-              </span>
-            </div>
+          <div className="mt-5 flex items-center gap-2 border-t border-[#4F8CFF]/20 pt-4 text-sm text-[#7BE7FF]">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Built directly from uploaded department documents.</span>
           </div>
         </div>
       </motion.div>

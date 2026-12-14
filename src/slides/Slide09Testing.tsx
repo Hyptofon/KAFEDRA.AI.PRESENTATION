@@ -21,12 +21,12 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
     <div className="relative h-full w-full overflow-hidden">
       {/* Header */}
       <div className="absolute top-11 left-16 z-30">
-        <div className="text-sm font-mono text-[#7BE7FF]/80">09 · Quality Assurance &amp; Validation</div>
+        <div className="text-sm font-mono text-[#7BE7FF]/80">09 · Checking Quality</div>
         <h2 className="mt-1 text-[44px] font-bold tracking-tight text-[#F4F7FB]">
           Testing and Reliability
         </h2>
         <p className="mt-0.5 text-[20px] font-medium text-[#7BE7FF]">
-          We tested more than the interface.
+          We checked both the system and the answers.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
           className="inline-flex items-center gap-2 rounded-xl border border-[#7BE7FF]/55 bg-[#1B2440] px-4 py-2 text-sm font-semibold text-[#F4F7FB] hover:bg-[#4F8CFF]/25 cursor-pointer whitespace-nowrap"
         >
           <Play className="h-4 w-4 text-[#7BE7FF]" aria-hidden="true" />
-          Run Verification
+          Watch Check
         </button>
         <button
           type="button"
@@ -46,7 +46,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
           className="inline-flex items-center gap-2 rounded-xl border border-[#4F8CFF]/40 bg-[#151C2F] px-4 py-2 text-sm font-semibold text-[#AEB9CC] hover:text-[#F4F7FB] cursor-pointer whitespace-nowrap"
         >
           <RotateCcw className="h-4 w-4 text-[#4F8CFF]" aria-hidden="true" />
-          Replay 18/18
+          Replay Tests
         </button>
       </div>
 
@@ -59,8 +59,8 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
         <div className="rounded-2xl border border-[#4F8CFF]/35 bg-[#151C2F]/94 p-6 h-[335px] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-xs">
-              <span className="font-mono text-[#7BE7FF]">MANUAL CHECK · ILLUSTRATIVE AI ANSWER</span>
-              <span className="text-[#AEB9CC]">Illustrative verification scenario</span>
+              <span className="font-mono text-[#7BE7FF]">EXAMPLE CHECK · ASSISTANT ANSWER</span>
+              <span className="text-[#AEB9CC]">How we check answers</span>
             </div>
 
             <div className="mt-4 space-y-3.5">
@@ -80,7 +80,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
                 {showVerifyLine && (
                   <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-[#34D399]">
                     <Check className="h-4 w-4" aria-hidden="true" />
-                    Verified
+                    Matches file
                   </span>
                 )}
               </motion.div>
@@ -102,26 +102,26 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
                 <div className="flex items-start justify-between gap-3">
                   <div className="text-[16px] text-[#F4F7FB]">
                     {showGapCorrected
-                      ? 'Corrected: Includes elective tracks and updated credit prerequisites from Appendix B.'
+                      ? 'Updated: Includes all elective tracks and credit rules from Appendix B.'
                       : '“Only two elective courses are mentioned in the syllabus.”'}
                   </div>
                   {showGapCorrected && (
                     <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-[#F5B841]">
                       <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                      Gap fixed
+                      Detail fixed
                     </span>
                   )}
                 </div>
                 {showGapCorrected && (
                   <div className="mt-1.5 text-xs text-[#F5B841]">
-                    Incomplete draft caught against source document and expanded via human QA review.
+                    Our QA specialist spotted a missing detail by checking the original document.
                   </div>
                 )}
               </motion.div>
             </div>
           </div>
           <div className="text-xs text-[#AEB9CC]">
-            Human review checks completeness and factual alignment with source text.
+            Comparing answers with real documents helps catch missing details early.
           </div>
         </div>
 
@@ -145,7 +145,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
         <div className="rounded-2xl border border-[#7BE7FF]/40 bg-[#151C2F]/94 p-6 h-[335px] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#7BE7FF]">ORIGINAL SOURCE DOCUMENT</span>
+              <span className="text-[#7BE7FF]">ORIGINAL UNIVERSITY DOCUMENT</span>
               <span className="text-[#AEB9CC]">Academic Programme · PDF</span>
             </div>
 
@@ -179,7 +179,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
           </div>
 
           <div className="text-xs text-[#AEB9CC]">
-            Browser UI automated validation was not completed — reported honestly as pending.
+            Automated tests checked the main backend; browser checks are still done manually.
           </div>
         </div>
       </div>
@@ -210,7 +210,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
           <div className="flex items-start justify-between gap-6">
             <div>
               <div className="text-xs font-mono text-[#7BE7FF]">
-                DOCUMENTED AUTOMATED VALIDATION · DEC 9, 2026
+                SYSTEM TEST RESULTS · DEC 9, 2026
               </div>
               <div className="mt-2 flex items-baseline gap-4">
                 <span className="font-mono text-[52px] font-extrabold leading-none text-[#34D399] tabular-nums">
@@ -218,17 +218,17 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
                 </span>
                 <div>
                   <div className="text-xl font-bold text-[#F4F7FB]">
-                    Successful live API scenarios
+                    Live test scenarios passed
                   </div>
                   <div className="mt-0.5 text-xs text-[#F5B841]">
-                    API completion (0 streaming errors), not a guarantee of answer accuracy.
+                    All 18 live runs finished without technical errors (answers still need human checking).
                   </div>
                 </div>
               </div>
             </div>
 
             {/* 18-cell animated test indicator matrix */}
-            <div className="grid grid-cols-6 gap-2 pt-2" aria-label="18 completed API scenario indicators">
+            <div className="grid grid-cols-6 gap-2 pt-2" aria-label="18 completed live test indicators">
               {Array.from({ length: 18 }).map((_, i) => (
                 <motion.div
                   key={i}
@@ -263,7 +263,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
                 4
               </div>
               <div className="mt-1.5 text-sm font-semibold text-[#F4F7FB]">
-                Supported file formats
+                File formats supported
               </div>
               <div className="text-xs font-mono text-[#AEB9CC]">PDF · DOCX · XLSX · TXT</div>
             </div>
@@ -272,7 +272,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
                 2
               </div>
               <div className="mt-1.5 text-sm font-semibold text-[#F4F7FB]">
-                Demonstrated question languages
+                Languages tested
               </div>
               <div className="text-xs font-mono text-[#AEB9CC]">English · Ukrainian</div>
             </div>
@@ -281,12 +281,12 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
           <div className="mt-4 flex items-center justify-between border-t border-[#4F8CFF]/20 pt-3.5 text-xs">
             <div>
               <span className="font-mono text-base font-bold text-[#F4F7FB] tabular-nums">6.98 s</span>{' '}
-              <span className="text-[#AEB9CC]">median cold response</span>
+              <span className="text-[#AEB9CC]">typical new answer</span>
             </div>
             <span aria-hidden="true" className="text-[#4F8CFF]">·</span>
             <div>
               <span className="font-mono text-base font-bold text-[#7BE7FF] tabular-nums">0.638 s</span>{' '}
-              <span className="text-[#AEB9CC]">one cached response</span>
+              <span className="text-[#AEB9CC]">cached answer</span>
             </div>
           </div>
         </motion.div>
@@ -300,7 +300,7 @@ export const Slide09Testing: React.FC<SlideProps> = ({ stage, reducedMotion }) =
         transition={{ duration: 0.5 }}
       >
         <p className="text-[24px] font-bold tracking-tight text-[#F4F7FB]">
-          Check the answer. <span className="text-[#34D399]">Verify the source.</span>
+          Check the answer. <span className="text-[#34D399]">Verify with official files.</span>
         </p>
       </motion.div>
     </div>

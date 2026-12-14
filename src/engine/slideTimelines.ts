@@ -20,8 +20,8 @@ export interface SlideTimelineSpec {
 export const SLIDE_TIMELINES: readonly SlideTimelineSpec[] = [
   // Slide 01 — Kafedra.AI (4 stages)
   { slideId: 1, stageCuesMs: [0, 1100, 2600, 4400], totalDurationMs: 6000 },
-  // Slide 02 — The Problem (5 stages)
-  { slideId: 2, stageCuesMs: [0, 1600, 3400, 5300, 7600], totalDurationMs: 9200 },
+  // Slide 02 — The Problem (4 stages)
+  { slideId: 2, stageCuesMs: [0, 1600, 3400, 5300], totalDurationMs: 7000 },
   // Slide 03 — Our Solution (5 stages)
   { slideId: 3, stageCuesMs: [0, 1500, 3200, 5200, 6900], totalDurationMs: 8400 },
   // Slide 04 — Meet Our Team (4 stages)

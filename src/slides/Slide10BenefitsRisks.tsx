@@ -101,7 +101,7 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
               <ArrowRight className="h-4 w-4 text-[#7BE7FF]" aria-hidden="true" />
               <div className="text-xs font-semibold text-[#7BE7FF]">1 Question</div>
               <ArrowRight className="h-4 w-4 text-[#7BE7FF]" aria-hidden="true" />
-              <div className="text-xs font-semibold text-[#34D399]">Sourced Answer</div>
+              <div className="text-xs font-semibold text-[#34D399]">Clear Answer</div>
             </div>
           </motion.div>
 
@@ -115,7 +115,7 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
             <div className="mt-3.5 space-y-2">
               <div className="flex items-center justify-between rounded-lg border border-[#4F8CFF]/25 bg-[#0B1020] px-3.5 py-2.5 text-xs text-[#AEB9CC]">
                 <span>Repeated routine questions from students &amp; applicants</span>
-                <span className="font-mono text-[#7BE7FF]">Shared KB</span>
+                <span className="font-mono text-[#7BE7FF]">One place</span>
               </div>
               <div className="text-xs text-[#AEB9CC]">
                 Helps staff spend less time answering identical document lookup questions.
@@ -137,7 +137,7 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
                 Support for students and staff.
               </div>
               <div className="mt-0.5 text-xs text-[#AEB9CC]">
-                Students, applicants, and department staff share one searchable academic source base.
+                Students, applicants, and department staff share one searchable university knowledge base.
               </div>
             </div>
           </motion.div>
@@ -166,13 +166,13 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
             <div className="mt-3.5 flex items-center gap-4 rounded-xl border border-dashed border-[#F5B841]/55 bg-[#0B1020] p-3.5">
               <AlertCircle className="h-5 w-5 shrink-0 text-[#F5B841]" aria-hidden="true" />
               <div className="text-xs leading-relaxed text-[#AEB9CC]">
-                <span className="font-semibold text-[#F5B841]">Empty document slot:</span> If a file
+                <span className="font-semibold text-[#F5B841]">Missing files:</span> If a document
                 is missing or outdated, the assistant cannot invent verified facts.
               </div>
             </div>
           </motion.div>
 
-          {/* Visual Demo 4: Interactive Vague vs Specific Prompt Preview */}
+          {/* Visual Demo 4: Interactive Unclear vs Clear Question Preview */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: showPromptCompare ? 1 : 0.25, y: showPromptCompare ? 0 : 16 }}
@@ -180,7 +180,7 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
           >
             <div className="flex items-center justify-between gap-2">
               <div className="text-lg font-bold text-[#F4F7FB]">
-                Unclear questions can cause problems.
+                Unclear questions give weaker answers.
               </div>
               <div className="flex items-center gap-1 rounded-lg bg-[#0B1020] p-1 border border-[#4F8CFF]/25">
                 <button
@@ -195,7 +195,7 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
                       : 'text-[#AEB9CC]'
                   }`}
                 >
-                  Vague
+                  Unclear
                 </button>
                 <button
                   type="button"
@@ -209,7 +209,7 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
                       : 'text-[#AEB9CC]'
                   }`}
                 >
-                  Specific
+                  Clear
                 </button>
               </div>
             </div>
@@ -217,8 +217,8 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
             <div className="mt-3 rounded-xl border border-[#4F8CFF]/25 bg-[#0B1020] p-3.5">
               <div className="font-mono text-[11px] text-[#AEB9CC]">
                 {effectivePromptMode === 'vague'
-                  ? 'SIMPLE PROMPT (CONCEPTUAL PREVIEW)'
-                  : 'IMPROVED PROMPT (CONCEPTUAL PREVIEW)'}
+                  ? 'SIMPLE QUESTION EXAMPLE'
+                  : 'CLEARER QUESTION EXAMPLE'}
               </div>
               <div className="mt-1.5 text-[16px] font-semibold text-[#F4F7FB]">
                 {effectivePromptMode === 'vague'
@@ -242,7 +242,7 @@ export const Slide10BenefitsRisks: React.FC<SlideProps> = ({ stage, reducedMotio
                 Important answers need human verification.
               </div>
               <div className="mt-0.5 text-xs text-[#AEB9CC]">
-                Always confirm critical academic decisions against the linked source document.
+                Always confirm critical academic decisions with official university documents.
               </div>
             </div>
           </motion.div>

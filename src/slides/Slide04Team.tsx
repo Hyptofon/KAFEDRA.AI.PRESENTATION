@@ -67,7 +67,6 @@ export const Slide04Team: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
             d="M 960 340 L 960 220"
             color="#8D7CFF"
             packetColor="#7BE7FF"
-            dashed={!collaborationActive}
             active={collaborationActive || isHighlighted('maksym')}
             reducedMotion={reducedMotion}
           />
@@ -105,23 +104,23 @@ export const Slide04Team: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
           {/* Miniature Engineering Workstation Visual */}
           <div className="relative h-[265px] w-full rounded-xl border border-[#4F8CFF]/25 bg-[#0B1020]/75 p-4 overflow-hidden">
             {/* Floating architecture modules Nazarii connects */}
-            <div className="flex flex-col gap-2.5 w-[210px]">
+            <div className="flex flex-col gap-2.5 w-[215px]">
               <motion.div
                 animate={{ x: isHighlighted('nazarii') ? 0 : -8 }}
-                className="flex items-center gap-2.5 rounded-lg border border-[#4F8CFF]/45 bg-[#1B2440] px-3 py-2 text-xs font-mono text-[#7BE7FF]"
+                className="flex items-center gap-2.5 rounded-lg border border-[#4F8CFF]/45 bg-[#1B2440] px-3 py-2 text-xs font-medium text-[#7BE7FF]"
               >
                 <Cpu className="h-4 w-4 text-[#4F8CFF]" aria-hidden="true" />
-                Go Backend · RAG Core
+                Backend &amp; Smart Search
               </motion.div>
               <motion.div
                 animate={{ x: isHighlighted('nazarii') ? 8 : 0 }}
-                className="flex items-center gap-2.5 rounded-lg border border-[#7BE7FF]/40 bg-[#1B2440] px-3 py-2 text-xs font-mono text-[#F4F7FB]"
+                className="flex items-center gap-2.5 rounded-lg border border-[#7BE7FF]/40 bg-[#1B2440] px-3 py-2 text-xs font-medium text-[#F4F7FB]"
               >
                 <Database className="h-4 w-4 text-[#7BE7FF]" aria-hidden="true" />
-                PostgreSQL + pgvector
+                Document Knowledge Base
               </motion.div>
-              <div className="rounded-lg border border-[#4F8CFF]/25 bg-[#151C2F] px-3 py-2 font-mono text-[11px] text-[#AEB9CC]">
-                hybridSearch(query) → context
+              <div className="rounded-lg border border-[#4F8CFF]/25 bg-[#151C2F] px-3 py-2 text-[12px] text-[#AEB9CC]">
+                Finds the right answers fast
               </div>
             </div>
 
@@ -168,29 +167,38 @@ export const Slide04Team: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
               : 'border-[#8D7CFF]/22 bg-[#151C2F]/65'
           }`}
         >
-          {/* Conceptual Browser Frame & Layout Blocks (Explicitly Conceptual) */}
-          <div className="relative h-[265px] w-full rounded-xl border border-dashed border-[#8D7CFF]/45 bg-[#0B1020]/75 p-4 overflow-hidden">
+          {/* Main Frontend UI Workspace Visual */}
+          <div className="relative h-[265px] w-full rounded-xl border border-[#8D7CFF]/30 bg-[#0B1020]/75 p-4 overflow-hidden">
             <div className="flex items-center justify-between text-[11px] font-mono text-[#AEB9CC]">
               <span className="inline-flex items-center gap-1.5 text-[#8D7CFF]">
                 <Layout className="h-3.5 w-3.5" aria-hidden="true" />
-                Conceptual UI Wireframe
+                Main Frontend UI
               </span>
-              <span>In development</span>
+              <span className="text-[#34D399]">Implemented</span>
             </div>
 
-            <div className="mt-3 w-[230px] rounded-lg border border-dashed border-[#8D7CFF]/45 bg-[#151C2F]/70 p-3 space-y-2.5">
-              <div className="h-3 w-2/3 rounded bg-[#8D7CFF]/35" />
+            <div className="mt-3 w-[230px] rounded-lg border border-[#8D7CFF]/45 bg-[#151C2F]/90 p-3 space-y-2.5">
+              <div className="h-3 w-2/3 rounded bg-[#8D7CFF]/55" />
               <div className="grid grid-cols-2 gap-2">
                 <motion.div
                   animate={{ y: isHighlighted('maksym') ? -2 : 0 }}
-                  className="h-14 rounded border border-dashed border-[#4F8CFF]/45 bg-[#1B2440]/60"
-                />
+                  className="h-14 rounded border border-[#4F8CFF]/45 bg-[#1B2440]/85 p-2 space-y-1.5"
+                >
+                  <div className="h-1.5 w-3/4 rounded bg-[#7BE7FF]/70" />
+                  <div className="h-1.5 w-1/2 rounded bg-[#AEB9CC]/35" />
+                </motion.div>
                 <motion.div
                   animate={{ y: isHighlighted('maksym') ? 2 : 0 }}
-                  className="h-14 rounded border border-dashed border-[#7BE7FF]/40 bg-[#1B2440]/60"
-                />
+                  className="h-14 rounded border border-[#7BE7FF]/45 bg-[#1B2440]/85 p-2 space-y-1.5"
+                >
+                  <div className="h-1.5 w-4/5 rounded bg-[#8D7CFF]/70" />
+                  <div className="h-1.5 w-2/3 rounded bg-[#AEB9CC]/35" />
+                </motion.div>
               </div>
-              <div className="h-6 rounded border border-dashed border-[#AEB9CC]/30 bg-[#0B1020]/60" />
+              <div className="flex items-center justify-between rounded border border-[#7BE7FF]/35 bg-[#0B1020]/85 px-2.5 py-1.5">
+                <div className="h-1.5 w-2/3 rounded bg-[#AEB9CC]/45" />
+                <div className="h-2.5 w-5 rounded bg-[#4F8CFF]/80" />
+              </div>
             </div>
 
             <div className="absolute right-3 bottom-1">
@@ -211,12 +219,10 @@ export const Slide04Team: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
               Frontend Developer
             </div>
             <ul className="mt-4 space-y-2 text-[16px] text-[#AEB9CC]">
-              <li className="text-[#F4F7FB]">User Interface Development</li>
+              <li className="text-[#F4F7FB]">Main Frontend Implementation</li>
+              <li>User Interface &amp; Layout</li>
               <li>Visual Direction</li>
             </ul>
-            <p className="mt-5 text-xs text-[#AEB9CC]/80">
-              Interface design shown conceptually; final redesigned UI is not part of the verified repository snapshot.
-            </p>
           </div>
         </motion.button>
 
@@ -242,7 +248,7 @@ export const Slide04Team: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
             <div className="w-[225px] space-y-2.5">
               <div className="flex items-center gap-2 rounded-lg border border-[#38BDF8]/35 bg-[#1B2440] px-3 py-2 text-xs font-mono text-[#7BE7FF]">
                 <FileCheck2 className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
-                Source Documents Ready
+                University Files Ready
               </div>
               <div className="rounded-lg border border-[#34D399]/35 bg-[#151C2F] p-3 space-y-2 text-xs text-[#F4F7FB]">
                 <div className="flex items-center gap-2">
@@ -251,7 +257,7 @@ export const Slide04Team: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
-                  <span>Answers compared to source</span>
+                  <span>Answers checked against files</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />

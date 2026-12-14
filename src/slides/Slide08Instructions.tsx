@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ShieldCheck, FileText, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { AiCore } from '../components/visuals/AiCore';
 import { DataConnection } from '../components/visuals/DataPacket';
 import { TeamCharacter } from '../components/visuals/TeamCharacters';
 import type { SlideProps } from './types';
 
 const RULES = [
-  { id: 0, text: 'Use the uploaded documents.', effect: 'Connects generation strictly to retrieved document context.' },
-  { id: 1, text: 'Stay relevant to the question.', effect: 'Filters out unrelated material from the response.' },
-  { id: 2, text: 'Give clear answers.', effect: 'Structures information in concise, readable language.' },
-  { id: 3, text: 'Do not invent missing information.', effect: 'Discourages filling gaps with unverified assumptions.' },
-  { id: 4, text: 'Show available sources.', effect: 'Attaches document references so users can verify facts.' },
-  { id: 5, text: 'Admit when information is missing.', effect: 'Triggers a clear fallback when evidence is absent.' },
+  { id: 0, text: 'Use the uploaded documents.', effect: 'Answers only from official university files.' },
+  { id: 1, text: 'Stay relevant to the question.', effect: 'Focuses directly on what the student asked.' },
+  { id: 2, text: 'Give clear answers.', effect: 'Explains things in short, easy-to-read language.' },
+  { id: 3, text: 'Do not invent missing information.', effect: 'Never makes up facts that are not in the files.' },
+  { id: 4, text: 'Stay accurate and helpful.', effect: 'Keeps answers focused on real university information.' },
+  { id: 5, text: 'Admit when information is missing.', effect: 'Politely says so when the answer is not in the documents.' },
 ];
 
 export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion, replayNonce }) => {
@@ -42,12 +42,12 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
     <div className="relative h-full w-full overflow-hidden">
       {/* Header */}
       <div className="absolute top-11 left-16 z-30">
-        <div className="text-sm font-mono text-[#7BE7FF]/80">08 · System Behavior &amp; Grounding</div>
+        <div className="text-sm font-mono text-[#7BE7FF]/80">08 · Assistant Rules</div>
         <h2 className="mt-1 text-[44px] font-bold tracking-tight text-[#F4F7FB]">
           AI Instructions
         </h2>
         <p className="mt-0.5 text-[20px] font-medium text-[#7BE7FF]">
-          Good AI needs good instructions.
+          Good AI needs clear rules.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
               : 'text-[#AEB9CC] hover:text-[#F4F7FB]'
           }`}
         >
-          Evidence available
+          Info in documents
         </button>
         <button
           type="button"
@@ -79,7 +79,7 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
               : 'text-[#AEB9CC] hover:text-[#F4F7FB]'
           }`}
         >
-          Evidence missing
+          Info missing
         </button>
       </div>
 
@@ -192,7 +192,7 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
         animate={{ opacity: showFormation ? 1 : 0.35, y: showFormation ? 0 : -16 }}
         className="absolute left-1/2 top-[190px] z-20 -translate-x-1/2 w-[360px] rounded-xl border border-[#4F8CFF]/40 bg-[#1B2440]/95 px-5 py-3.5 text-center"
       >
-        <div className="text-[11px] font-mono text-[#7BE7FF]">INPUT 1 · USER QUESTION</div>
+        <div className="text-[11px] font-mono text-[#7BE7FF]">STEP 1 · STUDENT QUESTION</div>
         <div className="mt-1 text-base font-semibold text-[#F4F7FB]">
           {isMissing
             ? 'What is the cafeteria menu tomorrow?'
@@ -205,7 +205,7 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
           size={265}
           mode="instructed"
           activeRulesCount={rulesActivated ? 6 : 1}
-          label="AI Instructions Layer"
+          label="AI Rules Shield"
           reducedMotion={reducedMotion}
         />
       </div>
@@ -221,14 +221,14 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
       >
         <div className="flex items-center justify-between text-[11px] font-mono">
           <span className={isMissing ? 'text-[#F5B841]' : 'text-[#34D399]'}>
-            INPUT 2 · RETRIEVED EVIDENCE
+            STEP 2 · FOUND IN DOCUMENTS
           </span>
-          <span className="text-[#AEB9CC]">{isMissing ? '0 matches' : '2 chunks'}</span>
+          <span className="text-[#AEB9CC]">{isMissing ? 'Nothing found' : '2 matching pages'}</span>
         </div>
         <div className="mt-1.5 text-sm text-[#F4F7FB]">
           {isMissing
-            ? 'No matching academic documents found in PostgreSQL knowledge base.'
-            : 'Academic Programme (PDF, p. 14) + Curriculum Matrix (XLSX) retrieved.'}
+            ? 'No matching university files found for this topic.'
+            : 'Found relevant details inside the uploaded university documents.'}
         </div>
       </motion.div>
 
@@ -248,16 +248,16 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
             {isMissing ? (
               <>
                 <AlertTriangle className="h-4 w-4 text-[#F5B841]" aria-hidden="true" />
-                <span className="text-[#F5B841]">MISSING EVIDENCE SCENARIO</span>
+                <span className="text-[#F5B841]">HONEST FALLBACK</span>
               </>
             ) : (
               <>
                 <CheckCircle2 className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
-                <span className="text-[#34D399]">GROUNDED RESPONSE SCENARIO</span>
+                <span className="text-[#34D399]">ANSWER FROM DOCUMENTS</span>
               </>
             )}
           </span>
-          <span className="text-xs text-[#AEB9CC]">Illustrative intended behavior</span>
+          <span className="text-xs text-[#AEB9CC]">Example of assistant behavior</span>
         </div>
 
         <div className="mt-5 rounded-xl border border-[#4F8CFF]/25 bg-[#0B1020] p-5">
@@ -268,7 +268,7 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
           ) : (
             <p className="text-[20px] leading-relaxed text-[#F4F7FB]">
               According to the uploaded academic programme, core first-semester subjects include
-              programming fundamentals, discrete mathematics, and computer systems (illustrative example).
+              programming fundamentals, discrete mathematics, and computer systems (example).
             </p>
           )}
         </div>
@@ -276,15 +276,15 @@ export const Slide08Instructions: React.FC<SlideProps> = ({ stage, reducedMotion
         <div className="mt-5 border-t border-[#4F8CFF]/20 pt-4">
           {isMissing ? (
             <p className="text-sm text-[#AEB9CC]">
-              Intended system behavior: decline to guess when documents lack evidence. Human review remains necessary because AI models are not infallible.
+              When information is missing from the files, the assistant avoids guessing. People should still double-check important details.
             </p>
           ) : (
             <div className="flex items-center justify-between text-sm">
-              <span className="inline-flex items-center gap-2 font-mono text-[#7BE7FF]">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                Source: Academic Programme (PDF · p. 14)
+              <span className="inline-flex items-center gap-2 text-[#7BE7FF]">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                Answer created from uploaded university documents
               </span>
-              <span className="text-xs text-[#AEB9CC]">Grounded in context</span>
+              <span className="text-xs text-[#AEB9CC]">Grounded reply</span>
             </div>
           )}
         </div>

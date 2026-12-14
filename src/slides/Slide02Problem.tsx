@@ -49,18 +49,6 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
   const [selectedCluster, setSelectedCluster] = useState<'subjects' | 'specialities' | 'programme' | null>(null);
 
   const isOverload = stage >= 3;
-  const isRealization = stage >= 4;
-
-  const nazariiPose =
-    stage === 0
-      ? 'inspecting'
-      : stage === 1
-        ? 'searching'
-        : stage === 2
-          ? 'reaching'
-          : stage === 3
-            ? 'searching'
-            : 'idle';
 
   return (
     <div className="relative h-full w-full overflow-hidden">
@@ -72,7 +60,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
         </h2>
       </div>
 
-      {/* Stage 2–3 key problem statements along left column */}
+      {/* Stage 1–3 key problem statements along left column */}
       <div className="absolute top-[252px] left-16 z-30 w-[332px] space-y-4">
         {[
           { text: 'Information is scattered.', min: 1 },
@@ -83,7 +71,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
             key={item.text}
             initial={{ opacity: 0, x: -20 }}
             animate={{
-              opacity: stage >= item.min ? (isRealization ? 0.55 : 1) : 0,
+              opacity: stage >= item.min ? 1 : 0,
               x: stage >= item.min ? 0 : -20,
             }}
             transition={{ duration: reducedMotion ? 0.1 : 0.45 }}
@@ -115,7 +103,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
             }}
             initial={{ opacity: 0, y: -16, scale: 0.9 }}
             animate={{
-              opacity: visible ? (isRealization ? 0.35 : 1) : 0,
+              opacity: visible ? 1 : 0,
               y: visible ? 0 : -16,
               scale: visible ? 1 : 0.9,
             }}
@@ -135,7 +123,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
             className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-xl border border-[#F5B841]/25 bg-[#151C2F]/55 px-4 py-2 text-sm text-[#AEB9CC]"
             style={{ left: eq.x, top: eq.y }}
             initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: isRealization ? 0.18 : 0.62, scale: 1 }}
+            animate={{ opacity: 0.62, scale: 1 }}
             transition={{ duration: 0.5, delay: i * 0.12 }}
           >
             {eq.text}
@@ -161,7 +149,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
               strokeWidth={isMatch ? 2 : 1.2}
               strokeDasharray="6 8"
               initial={{ opacity: 0 }}
-              animate={{ opacity: isRealization ? 0.12 : isMatch ? 0.72 : 0.25 }}
+              animate={{ opacity: isMatch ? 0.72 : 0.25 }}
               transition={{ duration: 0.4 }}
             />
           );
@@ -173,7 +161,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
         const visible = stage >= doc.minStage;
         const isHighlighted =
           selectedDocId === doc.id || (selectedCluster !== null && selectedCluster === doc.cluster);
-        const driftOffset = !reducedMotion && stage >= 2 && !isRealization ? (idx % 2 === 0 ? -7 : 7) : 0;
+        const driftOffset = !reducedMotion && stage >= 2 ? (idx % 2 === 0 ? -7 : 7) : 0;
 
         return (
           <motion.div
@@ -182,7 +170,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
             style={{ left: doc.x, top: doc.y }}
             initial={{ opacity: 0, scale: 0.75, rotate: doc.rotate * 1.4 }}
             animate={{
-              opacity: visible ? (isRealization ? 0.36 : 1) : 0,
+              opacity: visible ? 1 : 0,
               scale: visible ? (selectedDocId === doc.id ? 1.08 : 1) : 0.75,
               rotate: visible ? doc.rotate : 0,
               y: driftOffset,
@@ -198,7 +186,7 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
               subtitle={doc.subtitle}
               size="md"
               highlighted={isHighlighted}
-              interactive={!isRealization}
+              interactive
               onClick={() => setSelectedDocId(selectedDocId === doc.id ? null : doc.id)}
             />
           </motion.div>
@@ -207,52 +195,20 @@ export const Slide02Problem: React.FC<SlideProps> = ({ stage, reducedMotion }) =
 
       {/* Nazarii Voitiuk as a student searching scattered files */}
       <motion.div
-        className="absolute bottom-[98px] z-30"
-        initial={{ left: 210, opacity: 0 }}
-        animate={{
-          left: stage === 1 ? 265 : stage === 2 ? 235 : 210,
-          opacity: isRealization ? 0.45 : 1,
-        }}
-        transition={{ duration: reducedMotion ? 0.12 : 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute bottom-[98px] left-[205px] z-30"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reducedMotion ? 0.12 : 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
         <TeamCharacter
           character="nazarii"
-          pose={nazariiPose}
+          pose="searching"
           facing="right"
           scale={1.08}
           showRole
           customRole="Searching academic files"
           reducedMotion={reducedMotion}
         />
-      </motion.div>
-
-      {/* Stage 4 — Focused Conclusion Overlay */}
-      <motion.div
-        className="pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center px-20 text-center"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isRealization ? 1 : 0 }}
-        transition={{ duration: reducedMotion ? 0.15 : 0.65 }}
-        style={{
-          background: isRealization
-            ? 'radial-gradient(65% 65% at 50% 50%, rgba(11,16,32,0.88) 0%, rgba(11,16,32,0.45) 75%, rgba(11,16,32,0.15) 100%)'
-            : 'none',
-        }}
-      >
-        <motion.div
-          initial={{ y: 24, scale: 0.96 }}
-          animate={{ y: isRealization ? 0 : 24, scale: isRealization ? 1 : 0.96 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl"
-        >
-          <h3 className="text-[64px] font-extrabold leading-[1.08] tracking-tight text-[#F4F7FB]">
-            Too many documents.
-            <br />
-            <span className="text-[#7BE7FF]">Too little clarity.</span>
-          </h3>
-          <p className="mt-6 text-[28px] font-medium text-[#AEB9CC]">
-            Students need answers, not document hunting.
-          </p>
-        </motion.div>
       </motion.div>
     </div>
   );

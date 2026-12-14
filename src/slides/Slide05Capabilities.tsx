@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { FileUp, CheckCircle2, Link2, Languages } from 'lucide-react';
+import { FileUp, CheckCircle2, Sparkles, Languages } from 'lucide-react';
 import { AiCore } from '../components/visuals/AiCore';
 import { DataConnection } from '../components/visuals/DataPacket';
 import type { SlideProps } from './types';
@@ -17,7 +17,7 @@ const CAPABILITIES: CapabilityMeta[] = [
   { id: 0, label: 'Ask naturally.', x: 105, y: 215, path: 'M 555 315 C 675 330, 760 400, 845 470' },
   { id: 1, label: 'Search real documents.', x: 105, y: 455, path: 'M 555 540 L 820 530' },
   { id: 2, label: 'English & Ukrainian.', x: 105, y: 695, path: 'M 555 770 C 675 740, 760 645, 845 585' },
-  { id: 3, label: 'Answers with sources.', x: 1365, y: 215, path: 'M 1365 315 C 1245 330, 1160 400, 1075 470' },
+  { id: 3, label: 'Clear, structured answers.', x: 1365, y: 215, path: 'M 1365 315 C 1245 330, 1160 400, 1075 470' },
   { id: 4, label: 'Context-aware conversations.', x: 1365, y: 455, path: 'M 1365 540 L 1100 530' },
   { id: 5, label: 'Document administration.', x: 1365, y: 695, path: 'M 1365 770 C 1245 740, 1160 645, 1075 585' },
 ];
@@ -117,7 +117,7 @@ export const Slide05Capabilities: React.FC<SlideProps> = ({ stage, reducedMotion
             <span className="ml-1 inline-block h-5 w-0.5 bg-[#7BE7FF] animate-cursor-blink" />
           </div>
         </div>
-        <div className="mt-2.5 text-xs text-[#AEB9CC]">Plain questions — no keywords or file paths needed.</div>
+        <div className="mt-2.5 text-xs text-[#AEB9CC]">Just ask like a person — no exact file names needed.</div>
       </motion.button>
 
       {/* Capability 2: Search real documents */}
@@ -168,7 +168,7 @@ export const Slide05Capabilities: React.FC<SlideProps> = ({ stage, reducedMotion
             />
           )}
         </div>
-        <div className="mt-2.5 text-xs text-[#AEB9CC]">Relevant fragments illuminate; unrelated sections stay quiet.</div>
+        <div className="mt-2.5 text-xs text-[#AEB9CC]">Finds the right pages across PDF, Word, Excel, and text files.</div>
       </motion.button>
 
       {/* Capability 3: English & Ukrainian */}
@@ -204,11 +204,11 @@ export const Slide05Capabilities: React.FC<SlideProps> = ({ stage, reducedMotion
         </div>
       </motion.button>
 
-      {/* Capability 4: Answers with sources */}
+      {/* Capability 4: Clear, structured answers */}
       <motion.button
         type="button"
         onClick={() => handleSelectCapability(3)}
-        aria-label="Replay capability 4: Answers with sources"
+        aria-label="Replay capability 4: Clear, structured answers"
         style={{ left: CAPABILITIES[3].x, top: CAPABILITIES[3].y }}
         initial={{ opacity: 0, x: 24 }}
         animate={{
@@ -221,18 +221,20 @@ export const Slide05Capabilities: React.FC<SlideProps> = ({ stage, reducedMotion
           isFocused(3) ? 'border-[#7BE7FF]/75 bg-[#151C2F]/95 shadow-xl' : 'border-[#4F8CFF]/20 bg-[#151C2F]/70'
         }`}
       >
-        <div className="text-lg font-bold text-[#F4F7FB]">Answers with sources.</div>
-        <div className="mt-3.5 flex items-center gap-3">
-          <div className="flex-1 rounded-xl border border-[#4F8CFF]/35 bg-[#0B1020] p-3 text-xs leading-relaxed text-[#F4F7FB]">
-            Core courses include Algorithms and Databases.
+        <div className="flex items-center justify-between">
+          <span className="text-lg font-bold text-[#F4F7FB]">Clear, structured answers.</span>
+          <Sparkles className="h-4 w-4 text-[#7BE7FF]" aria-hidden="true" />
+        </div>
+        <div className="mt-3.5 rounded-xl border border-[#7BE7FF]/40 bg-[#0B1020] p-3.5">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#7BE7FF]">
+            <span>KAFEDRA.AI REPLY</span>
+            <span className="text-[#34D399]">From uploaded files</span>
           </div>
-          <Link2 className="h-5 w-5 shrink-0 text-[#7BE7FF]" aria-hidden="true" />
-          <div className="w-[140px] rounded-xl border border-[#7BE7FF]/55 bg-[#1B2440] p-3 text-xs">
-            <div className="font-mono font-semibold text-[#7BE7FF]">Programme.pdf</div>
-            <div className="mt-1 text-[#AEB9CC]">Section 2 · p. 14</div>
+          <div className="mt-1.5 text-xs leading-relaxed text-[#F4F7FB]">
+            Core courses include Algorithms, Databases, and Computer Systems.
           </div>
         </div>
-        <div className="mt-2.5 text-xs text-[#AEB9CC]">Illustrative citation trace linked directly to source file.</div>
+        <div className="mt-2.5 text-xs text-[#AEB9CC]">Turns long university documents into short, easy-to-read replies.</div>
       </motion.button>
 
       {/* Capability 5: Context-aware conversations */}
@@ -288,16 +290,16 @@ export const Slide05Capabilities: React.FC<SlideProps> = ({ stage, reducedMotion
           <div className="flex items-center gap-3">
             <FileUp className="h-5 w-5 text-[#4F8CFF]" aria-hidden="true" />
             <div>
-              <div className="text-sm font-semibold text-[#F4F7FB]">Upload &amp; Reindex</div>
-              <div className="text-xs text-[#AEB9CC]">Protected admin workflow</div>
+              <div className="text-sm font-semibold text-[#F4F7FB]">Upload &amp; Update Files</div>
+              <div className="text-xs text-[#AEB9CC]">Protected staff panel</div>
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-xs font-mono text-[#34D399]">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-            Searchable
+            Ready
           </div>
         </div>
-        <div className="mt-2.5 text-xs text-[#AEB9CC]">Manage files, AI model settings, and system prompt.</div>
+        <div className="mt-2.5 text-xs text-[#AEB9CC]">Add new documents and adjust assistant rules anytime.</div>
       </motion.button>
 
       {/* Stage 6 Closing Summary */}

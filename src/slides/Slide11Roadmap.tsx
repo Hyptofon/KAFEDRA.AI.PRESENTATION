@@ -39,8 +39,8 @@ const FUTURE_NODES: FutureNode[] = [
   },
   {
     id: 'admin',
-    label: 'Improve admin workflows.',
-    detail: 'Streamline document management, batch reindexing, and quality review tools.',
+    label: 'Make staff tools easier to use.',
+    detail: 'Make uploading, updating, and checking university files even smoother for staff.',
     minStage: 3,
     x: 1225,
     y: 625,
@@ -49,8 +49,8 @@ const FUTURE_NODES: FutureNode[] = [
   },
   {
     id: 'depts',
-    label: 'Support more academic departments.',
-    detail: 'Reuse the same document-based RAG architecture across multiple university departments.',
+    label: 'Support more university departments.',
+    detail: 'Bring the same helpful assistant to other faculties and academic programmes.',
     minStage: 3,
     x: 925,
     y: 785,
@@ -63,7 +63,7 @@ const TODAY_ITEMS = [
   'Working prototype.',
   'Real knowledge base.',
   'AI-powered document search.',
-  'Answers with sources.',
+  'Clear, helpful answers.',
 ];
 
 export const Slide11Roadmap: React.FC<SlideProps> = ({ stage, reducedMotion }) => {
@@ -84,11 +84,11 @@ export const Slide11Roadmap: React.FC<SlideProps> = ({ stage, reducedMotion }) =
       <div className="absolute top-14 right-16 z-30 flex items-center gap-6 text-xs font-mono text-[#AEB9CC]">
         <span className="inline-flex items-center gap-2 text-[#F4F7FB]">
           <span className="inline-block h-0.5 w-7 bg-[#4F8CFF]" />
-          Today (Implemented)
+          Today (Working now)
         </span>
         <span className="inline-flex items-center gap-2 text-[#7BE7FF]">
           <span className="inline-block h-0.5 w-7 border-t-2 border-dashed border-[#7BE7FF]" />
-          Next (Future Development)
+          Next (Future plans)
         </span>
       </div>
 
@@ -181,7 +181,7 @@ export const Slide11Roadmap: React.FC<SlideProps> = ({ stage, reducedMotion }) =
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="font-mono text-[11px] text-[#7BE7FF]/85">NEXT · FUTURE DEVELOPMENT</div>
+                <div className="font-mono text-[11px] text-[#7BE7FF]/85">PLANNED NEXT</div>
                 <div className="mt-0.5 text-[21px] font-bold text-[#F4F7FB]">{node.label}</div>
                 <p className="mt-1 text-sm text-[#AEB9CC]">{node.detail}</p>
               </div>
